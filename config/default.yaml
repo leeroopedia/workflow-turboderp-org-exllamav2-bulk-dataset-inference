@@ -1,0 +1,38 @@
+# Bulk Dataset Inference - Default Configuration
+# Adjust these settings based on your model, GPU, and dataset.
+
+# --- Model ---
+model:
+  model_dir: "/path/to/your/exl2-model"    # Path to EXL2/GPTQ quantized model directory
+
+# --- Dataset ---
+dataset:
+  name: "alespalla/chatbot_instruction_prompts"  # HuggingFace dataset name or local JSONL path
+  category: null                                  # Dataset config/category (null if none)
+  split: "test"                                   # Dataset split
+  column: "prompt"                                # Column containing prompt text
+  max_rows: 10000                                 # Max rows to process (null for all)
+
+# --- Prompt Formatting ---
+prompt:
+  format: "llama3"                                # One of: llama, llama3, granite, chatml, gemma
+  system_prompt: "You are a helpful AI assistant." # System prompt prepended to each request
+
+# --- Generation ---
+generation:
+  max_new_tokens: 768        # Maximum tokens per response
+  temperature: 1.0           # Sampling temperature (0.0 = greedy)
+  top_k: 0                   # Top-k sampling (0 = disabled)
+  top_p: 0.6                 # Nucleus sampling threshold
+  token_repetition_penalty: 1.0  # Repetition penalty (1.0 = disabled)
+
+# --- Engine ---
+engine:
+  cache_size: 102400         # Total KV-cache token budget (100K default for 24GB GPU / 8B model)
+  max_batch_size: 1024       # Maximum concurrent sequences
+  max_q_size: 1              # Tokens per sequence per iteration (1 = throughput-optimized)
+
+# --- Output ---
+output:
+  file: "output_completions.json"  # Output file path
+  format: "json"                    # Output format: json or jsonl

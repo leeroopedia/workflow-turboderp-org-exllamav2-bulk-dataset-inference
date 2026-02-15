@@ -1,0 +1,12 @@
+# Core inference engine
+exllamav2>=0.2.0
+torch>=2.2.0
+
+# Dataset loading
+datasets>=2.14.0
+
+# Configuration
+pyyaml>=6.0
+
+# Testing (dev)
+pytest>=7.0
